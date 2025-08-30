@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arkland – Fossils & Gemstones</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f3f0;
+      color: #2c2c2c;
+    }
+
+    header {
+      background: linear-gradient(to right, #3c3b3f, #605c3c);
+      color: #fff;
+      text-align: center;
+      padding: 2.5em 1em;
+    }
+    header h1 { font-size: 2.8em; margin-bottom: 0.3em; letter-spacing: 2px; }
+    header p { font-size: 1.2em; color: #ddd; }
+
+    nav {
+      background: #4b3d2a;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5em;
+      padding: 0.5em;
+    }
+    nav a {
+      color: #f0e6da;
+      text-decoration: none;
+      padding: 0.6em 1em;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    nav a:hover { background: #6b5435; border-radius: 5px; }
+
+    .cart {
+      background: #6b5435;
+      color: #fff;
+      padding: 0.5em 1em;
+      border-radius: 20px;
+      font-size: 0.9em;
+      font-weight: bold;
+    }
+
+    section { padding: 3em 1em; max-width: 1000px; margin: auto; }
+    section h2 {
+      text-align: center;
+      margin-bottom: 1em;
+      font-size: 2em;
+      color: #4b3d2a;
+    }
+    section p {
+      text-align: center;
+      max-width: 700px;
+      margin: 0.5em auto;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5em;
+      margin-top: 2em;
+    }
+    .product {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .product img { width: 100%; display: block; }
+
+    /* Hotspot overlay */
+    .hotspot {
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      width: 20px;
+      height: 20px;
+      background: #e67e22;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.8em;
+      font-weight: bold;
+    }
+    .tooltip {
+      position: absolute;
+      top: -50px;
+      left: 30px;
+      background: rgba(60, 60, 60, 0.9);
+      color: #fff;
+      padding: 0.5em 0.8em;
+      border-radius: 6px;
+      font-size: 0.85em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .hotspot:hover + .tooltip,
+    .hotspot:focus + .tooltip {
+      opacity: 1;
+    }
+
+    .product h3 { margin: 0.8em 0 0.3em; text-align: center; color: #3c3b3f; }
+    .product p { padding: 0 1em; font-size: 0.95em; text-align: center; color: #555; flex-grow: 1; }
+    .buy-btn {
+      margin: 1em auto 1.2em;
+      display: block;
+      padding: 0.6em 1.2em;
+      background: #4a5a3e;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .buy-btn:hover { background: #3c4933; }
+
+    footer {
+      background: #3c3b3f;
+      color: #fff;
+      text-align: center;
+      padding: 1.5em;
+      margin-top: 3em;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Arkland</h1>
+    <p>Fossils & Gemstones – Timeless Treasures from the Earth</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+    <div class="cart">🛒 Cart: <span id="cart-count">0</span></div>
+  </nav>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>At Arkland, we curate a collection of authentic fossils and dazzling gemstones. Every piece tells a story, from the mysteries of prehistoric oceans to the brilliance of crystals formed deep within the Earth.</p>
+  </section>
+
+  <section id="products">
+    <h2>Our Collection</h2>
+    <div class="products">
+      
+      <div class="product">
+        <img src="https://via.placeholder.com/400x250/8e7d6a/ffffff?text=Ammonite+Fossil" alt="Ammonite Fossil">
+        <div class="hotspot" tabindex="0">i</div>
+        <div class="tooltip">Ammonites are extinct marine mollusks with spiral shells.</div>
+        <h3>Ammonite Fossil</h3>
+        <p>A spiral fossil, millions of years old, preserved in exquisite detail.</p>
+        <button class="buy-btn" onclick="addToCart()">Buy Now</button>
+      </div>
+
+      <div class="product">
+        <img src="https://via.placeholder.com/400x250/6e4b7f/ffffff?text=Amethyst+Cluster" alt="Amethyst Cluster">
+        <div class="hotspot" tabindex="0">i</div>
+        <div class="tooltip">Amethyst is a purple quartz, often linked to calmness and clarity.</div>
+        <h3>Amethyst Cluster</h3>
+        <p>A radiant purple gemstone said to bring clarity and calm.</p>
+        <button class="buy-btn" onclick="addToCart()">Buy Now</button>
+      </div>
+
+      <div class="product">
+        <img src="https://via.placeholder.com/400x250/4a5a3e/ffffff?text=Trilobite+Fossil" alt="Trilobite Fossil">
+        <div class="hotspot" tabindex="0">i</div>
+        <div class="tooltip">Trilobites are among the earliest known arthropods, over 500M years old.</div>
+        <h3>Trilobite Fossil</h3>
+        <p>One of Earth’s earliest creatures, beautifully preserved in stone.</p>
+        <button class="buy-btn" onclick="addToCart()">Buy Now</button>
+      </div>
+
+      <div class="product">
+        <img src="https://via.placeholder.com/400x250/3e6b68/ffffff?text=Quartz+Crystal" alt="Quartz Crystal">
+        <div class="hotspot" tabindex="0">i</div>
+        <div class="tooltip">Quartz is one of the most abundant minerals, prized for energy and clarity.</div>
+        <h3>Quartz Crystal</h3>
+        <p>A shimmering crystal prized for its energy and natural beauty.</p>
+        <button class="buy-btn" onclick="addToCart()">Buy Now</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: <a href="mailto:info@arkland.com">info@arkland.com</a></p>
+    <p>Location: 123 Fossil Lane, Gemstone City</p>
+    <p>Follow us on Instagram: <a href="#">@arkland_gems</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Arkland Fossils & Gemstones. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+    function addToCart() {
+      cartCount++;
+      document.getElementById("cart-count").innerText = cartCount;
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
